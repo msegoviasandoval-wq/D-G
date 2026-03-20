@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DENIM & GRILL – Foodtruck Concept</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --denim: #1a3557;
+    --deep-denim: #0d1f35;
+    --red: #C8102E;
+    --dark-red: #8B0A1E;
+    --cream: #F5EDD6;
+    --tan: #C4913A;
+    --rust: #9B4A1F;
+    --indigo: #2C4A7C;
+    --white: #FAFAF5;
+    --stitch: #D4A843;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--deep-denim);
+    font-family: 'Barlow', sans-serif;
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* DENIM TEXTURE BG */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: 
+      repeating-linear-gradient(90deg, transparent, transparent 12px, rgba(255,255,255,0.015) 12px, rgba(255,255,255,0.015) 13px),
+      repeating-linear-gradient(0deg, transparent, transparent 12px, rgba(255,255,255,0.015) 12px, rgba(255,255,255,0.015) 13px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page { position: relative; z-index: 1; }
+
+  /* ──────────────── HERO ──────────────── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 40px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; left: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(200,16,46,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(44,74,124,0.3) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* LOGO */
+  .logo-wrap {
+    animation: fadeDown 0.8s ease both;
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .logo-badge {
+    display: inline-block;
+    background: var(--red);
+    clip-path: polygon(0 15%, 100% 0, 100% 85%, 0 100%);
+    padding: 22px 60px 22px 50px;
+    position: relative;
+    margin-bottom: 16px;
+  }
+
+  .logo-badge span {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: clamp(42px, 6vw, 72px);
+    letter-spacing: 4px;
+    color: white;
+    text-shadow: 3px 3px 0 var(--dark-red);
+    display: block;
+  }
+
+  .logo-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: clamp(14px, 2vw, 20px);
+    letter-spacing: 12px;
+    color: var(--stitch);
+    text-transform: uppercase;
+  }
+
+  .tagline {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(16px, 2.5vw, 24px);
+    font-weight: 400;
+    color: var(--cream);
+    letter-spacing: 3px;
+    opacity: 0.85;
+    margin-top: 8px;
+  }
+
+  /* RIVETS */
+  .rivets {
+    display: flex;
+    gap: 12px;
+    margin: 20px 0;
+    animation: fadeUp 1s 0.4s ease both;
+  }
+  .rivet {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--stitch);
+    box-shadow: 0 0 0 3px rgba(212,168,67,0.3), inset 0 1px 2px rgba(0,0,0,0.4);
+  }
+
+  .hero-desc {
+    max-width: 600px;
+    text-align: center;
+    font-size: clamp(14px, 1.8vw, 17px);
+    line-height: 1.8;
+    color: rgba(245,237,214,0.75);
+    animation: fadeUp 1s 0.6s ease both;
+    margin-top: 10px;
+  }
+
+  /* SCROLL INDICATOR */
+  .scroll-hint {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    opacity: 0.5;
+    animation: bounce 2s infinite;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+  }
+  .scroll-hint::after {
+    content: '▼';
+    font-size: 14px;
+  }
+
+  /* ──────────────── SECTION WRAPPER ──────────────── */
+  .section {
+    padding: 80px 5vw;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 30px;
+    height: 2px;
+    background: var(--red);
+  }
+
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 40px;
+    color: var(--white);
+  }
+
+  /* STITCH LINE */
+  .stitch-line {
+    height: 3px;
+    background: repeating-linear-gradient(90deg, var(--stitch) 0, var(--stitch) 12px, transparent 12px, transparent 20px);
+    margin-bottom: 60px;
+    opacity: 0.6;
+  }
+
+  /* ──────────────── CONCEPT BOARD ──────────────── */
+  .concept-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .concept-card {
+    background: rgba(26, 53, 87, 0.4);
+    border: 1px solid rgba(212,168,67,0.2);
+    border-radius: 4px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    cursor: default;
+  }
+
+  .concept-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--red);
+    transform: scaleY(0);
+    transition: transform 0.3s;
+    transform-origin: bottom;
+  }
+
+  .concept-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(212,168,67,0.5);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+  }
+  .concept-card:hover::before { transform: scaleY(1); }
+
+  .card-icon {
+    font-size: 36px;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .card-category {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--stitch);
+    margin-bottom: 6px;
+  }
+
+  .card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 10px;
+    line-height: 1.1;
+  }
+
+  .card-desc {
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: rgba(245,237,214,0.65);
+  }
+
+  /* ──────────────── MOODBOARD ──────────────── */
+  .mood-palette {
+    display: flex;
+    gap: 0;
+    height: 80px;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 40px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  }
+
+  .mood-swatch {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 10px 12px;
+    transition: flex 0.4s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .mood-swatch:hover { flex: 2.5; }
+  .mood-swatch .sw-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-weight: 600;
+  }
+  .mood-swatch:hover .sw-name { opacity: 1; }
+
+  .sw1 { background: #1a3557; color: #F5EDD6; }
+  .sw2 { background: #C8102E; color: #FAFAF5; }
+  .sw3 { background: #C4913A; color: #1a3557; }
+  .sw4 { background: #F5EDD6; color: #1a3557; }
+  .sw5 { background: #9B4A1F; color: #F5EDD6; }
+  .sw6 { background: #0d1f35; color: #C4913A; }
+
+  .mood-words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 40px;
+  }
+
+  .mood-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border: 1.5px solid;
+    border-radius: 2px;
+    transition: background 0.25s, color 0.25s;
+    cursor: default;
+  }
+
+  .mood-tag.red { border-color: var(--red); color: var(--red); }
+  .mood-tag.tan { border-color: var(--tan); color: var(--tan); }
+  .mood-tag.cream { border-color: var(--cream); color: var(--cream); }
+  .mood-tag:hover { background: currentColor; color: var(--deep-denim); }
+
+  /* MOOD IMAGES GRID */
+  .mood-imgs {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 200px 200px;
+    gap: 8px;
+  }
+
+  .mood-img {
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .mood-img.tall { grid-row: span 2; }
+
+  .mood-img-inner {
+    width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    position: relative;
+    transition: transform 0.4s;
+  }
+  .mood-img:hover .mood-img-inner { transform: scale(1.05); }
+
+  .mi1 { background: linear-gradient(135deg, #1a3557, #0d1f35); }
+  .mi2 { background: linear-gradient(135deg, #C8102E, #8B0A1E); }
+  .mi3 { background: linear-gradient(135deg, #C4913A, #9B4A1F); }
+  .mi4 { background: linear-gradient(135deg, #2C4A7C, #1a3557); }
+  .mi5 { background: linear-gradient(135deg, #9B4A1F, #5a2d0c); }
+
+  .mood-img-label {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: rgba(255,255,255,0.7);
+  }
+
+  /* ──────────────── MENU ──────────────── */
+  .menu-wrap {
+    background: var(--cream);
+    color: var(--deep-denim);
+    padding: 70px 5vw;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .menu-wrap::before {
+    content: 'MENU';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 280px;
+    color: rgba(26,53,87,0.04);
+    white-space: nowrap;
+    pointer-events: none;
+    line-height: 1;
+  }
+
+  .menu-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .menu-wrap .section-label { color: var(--rust); }
+  .menu-wrap .section-label::before { background: var(--rust); }
+  .menu-wrap .section-title { color: var(--deep-denim); }
+  .menu-wrap .stitch-line {
+    background: none;
+    background: repeating-linear-gradient(90deg, var(--rust) 0, var(--rust) 12px, transparent 12px, transparent 20px);
+  }
+
+  .menu-categories {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+  }
+
+  .menu-tab {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 10px 22px;
+    border: 2px solid var(--denim);
+    background: transparent;
+    color: var(--denim);
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.25s;
+  }
+  .menu-tab.active, .menu-tab:hover {
+    background: var(--red);
+    border-color: var(--red);
+    color: white;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+
+  .menu-item {
+    background: white;
+    border-radius: 4px;
+    padding: 24px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    transition: transform 0.25s, box-shadow 0.25s;
+    border-left: 4px solid var(--red);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .menu-item::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 0; height: 0;
+    border-style: solid;
+    border-width: 0 36px 36px 0;
+    border-color: transparent var(--cream) transparent transparent;
+  }
+
+  .menu-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.15);
+  }
+
+  .menu-emoji {
+    font-size: 38px;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+
+  .menu-info { flex: 1; }
+
+  .menu-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--deep-denim);
+    letter-spacing: 0.5px;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .menu-desc {
+    font-size: 12.5px;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 8px;
+  }
+
+  .menu-price {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--red);
+  }
+
+  .menu-badge {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    margin-left: 8px;
+  }
+  .badge-best { background: var(--stitch); color: white; }
+  .badge-new { background: var(--red); color: white; }
+  .badge-veg { background: #2d7a4f; color: white; }
+
+  /* ──────────────── BRAND IDENTITY ──────────────── */
+  .brand-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  @media (max-width: 700px) {
+    .brand-row { grid-template-columns: 1fr; }
+    .mood-imgs { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .mood-img.tall { grid-row: span 1; }
+  }
+
+  .brand-block {
+    background: rgba(26, 53, 87, 0.35);
+    border: 1px solid rgba(212,168,67,0.2);
+    border-radius: 4px;
+    padding: 32px;
+  }
+
+  .brand-block h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--stitch);
+    margin-bottom: 16px;
+    font-weight: 700;
+  }
+
+  .brand-block p {
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: rgba(245,237,214,0.72);
+  }
+
+  /* LOGO VARIANTS */
+  .logo-variants {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .logo-v {
+    border-radius: 4px;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 120px;
+    transition: transform 0.3s;
+  }
+  .logo-v:hover { transform: scale(1.03); }
+
+  .logo-v .lv-name {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: clamp(18px, 3vw, 28px);
+    letter-spacing: 2px;
+    line-height: 1.1;
+    text-align: center;
+  }
+  .logo-v .lv-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .lv-dark { background: var(--deep-denim); border: 2px solid rgba(212,168,67,0.3); }
+  .lv-dark .lv-name { color: var(--white); }
+  .lv-dark .lv-sub { color: var(--stitch); }
+
+  .lv-red { background: var(--red); }
+  .lv-red .lv-name { color: white; }
+  .lv-red .lv-sub { color: rgba(255,255,255,0.7); }
+
+  .lv-cream { background: var(--cream); }
+  .lv-cream .lv-name { color: var(--deep-denim); }
+  .lv-cream .lv-sub { color: var(--rust); }
+
+  .lv-denim { background: var(--denim); }
+  .lv-denim .lv-name { color: var(--stitch); }
+  .lv-denim .lv-sub { color: var(--cream); }
+
+  /* TRUCK VISUAL */
+  .truck-visual {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(180deg, rgba(200,16,46,0.08) 0%, transparent 100%);
+    border-radius: 8px;
+    margin: 40px 0;
+  }
+
+  .truck-ascii {
+    font-size: clamp(60px, 10vw, 120px);
+    filter: drop-shadow(0 0 30px rgba(200,16,46,0.3));
+    margin-bottom: 16px;
+    animation: truckBob 3s ease-in-out infinite;
+  }
+
+  /* ──────────────── FOOTER ──────────────── */
+  .footer {
+    padding: 50px 5vw;
+    border-top: 1px solid rgba(212,168,67,0.2);
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 28px;
+    color: var(--stitch);
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+  }
+
+  .footer-tagline {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: rgba(245,237,214,0.4);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+  @keyframes truckBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* VISIBLE ANIMATION ON SCROLL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* PATCH DECORATION */
+  .patch {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--red);
+    clip-path: polygon(8px 0%, calc(100% - 8px) 0%, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0% 50%);
+    padding: 6px 20px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: white;
+    margin-bottom: 20px;
+  }
+
+  .menu-section-hidden { display: none; }
+  .menu-section-visible { display: grid; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero">
+  <div class="logo-wrap">
+    <div class="patch">Est. 2025 · San Francisco Inspired</div>
+    <div class="logo-badge">
+      <span>DENIM &amp; GRILL</span>
+    </div>
+    <div class="logo-sub">American Street Food</div>
+    <div class="tagline">Tough flavors. Classic soul. Never out of style.</div>
+  </div>
+  <div class="rivets">
+    <div class="rivet"></div><div class="rivet"></div><div class="rivet"></div>
+    <div class="rivet"></div><div class="rivet"></div>
+  </div>
+  <p class="hero-desc">
+    Un foodtruck inspirado en la durabilidad, autenticidad y espíritu americano de Levi's. 
+    Comida forjada con carácter, materiales honestos y un estilo que nunca pasa de moda.
+  </p>
+  <div class="scroll-hint">Explorar</div>
+</section>
+
+<!-- ═══════════════ CONCEPT BOARD ═══════════════ -->
+<section class="section reveal">
+  <div class="section-label">01 — Concepto</div>
+  <div class="section-title">Concept Board</div>
+  <div class="stitch-line"></div>
+  <div class="concept-grid">
+
+    <div class="concept-card">
+      <span class="card-icon">🍔</span>
+      <div class="card-category">Platillo base</div>
+      <div class="card-title">Hamburguesa Americana</div>
+      <div class="card-desc">Como la marca, algo simple, popular y fácil de integrar en la vida diaria. El ícono culinario de la cultura estadounidense.</div>
+    </div>
+
+    <div class="concept-card">
+      <span class="card-icon">🥃</span>
+      <div class="card-category">Inspiración de bebida</div>
+      <div class="card-title">Whiskey & Tradición</div>
+      <div class="card-desc">Carácter fuerte, madurez y tradición. Así saben nuestros marinados y salsas BBQ ahumadas con bourbon.</div>
+    </div>
+
+    <div class="concept-card">
+      <span class="card-icon">🐴</span>
+      <div class="card-category">Mascota / Animal</div>
+      <div class="card-title">El Caballo</div>
+      <div class="card-desc">Símbolo del imaginario vaquero. Icono de fuerza y trabajo en campo. Mascota visual del truck.</div>
+    </div>
+
+    <div class="concept-card">
+      <span class="card-icon">🥜</span>
+      <div class="card-category">Snack</div>
+      <div class="card-title">Cacahuates Tostados</div>
+      <div class="card-desc">Snack de acompañamiento: sencillo, tradicional, sin pretensiones. Exactamente el espíritu Denim & Grill.</div>
+    </div>
+
+    <div class="concept-card">
+      <span class="card-icon">🍎</span>
+      <div class="card-category">Postre</div>
+      <div class="card-title">Pay de Manzana</div>
+      <div class="card-desc">Clásico americano que transmite tradición y familiaridad. Nuestro postre estrella con helado vainilla.</div>
+    </div>
+
+    <div class="concept-card">
+      <span class="card-icon">🌆</span>
+      <div class="card-category">Ambiente</div>
+      <div class="card-title">Ruta 66 Mood</div>
+      <div class="card-desc">Gasolinera antigua, nostalgia analógica, movimiento perpetuo. La atmósfera del truck donde quiera que estacione.</div>
+    </div>
+
+    <div class="concept-card">
+      <span class="card-icon">🎵</span>
+      <div class="card-category">Música / Vibe</div>
+      <div class="card-title">Country–Urbano</div>
+      <div class="card-desc">Raíces vaqueras + ritmos modernos. La playlist del truck mezcla country clásico con rock alternativo y soul.</div>
+    </div>
+
+    <div class="concept-card">
+      <span class="card-icon">🌇</span>
+      <div class="card-category">Hora del día</div>
+      <div class="card-title">Atardecer</div>
+      <div class="card-desc">Relajado, cotidiano, social. El momento perfecto para una hamburguesa con amigos después del trabajo.</div>
+    </div>
+
+    <div class="concept-card">
+      <span class="card-icon">🏍️</span>
+      <div class="card-category">Elemento libre</div>
+      <div class="card-title">Motocicleta Clásica</div>
+      <div class="card-desc">Libertad, movimiento y rebeldía. El foodtruck es como una moto: va donde la gente está, sin pedir permiso.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════ MOODBOARD ═══════════════ -->
+<section class="section reveal">
+  <div class="section-label">02 — Identidad Visual</div>
+  <div class="section-title">Moodboard</div>
+  <div class="stitch-line"></div>
+
+  <!-- PALETTE -->
+  <p style="font-family:'Barlow Condensed';letter-spacing:4px;font-size:11px;text-transform:uppercase;color:var(--stitch);margin-bottom:14px;font-weight:700;">Paleta de color — Hover para ver nombre</p>
+  <div class="mood-palette">
+    <div class="mood-swatch sw1"><span class="sw-name">Denim Deep #1A3557</span></div>
+    <div class="mood-swatch sw2"><span class="sw-name">Red Label #C8102E</span></div>
+    <div class="mood-swatch sw3"><span class="sw-name">Copper Rivet #C4913A</span></div>
+    <div class="mood-swatch sw4"><span class="sw-name">Canvas Cream #F5EDD6</span></div>
+    <div class="mood-swatch sw5"><span class="sw-name">Rust Leather #9B4A1F</span></div>
+    <div class="mood-swatch sw6"><span class="sw-name">Midnight Denim #0D1F35</span></div>
+  </div>
+
+  <!-- MOOD WORDS -->
+  <div class="mood-words">
+    <span class="mood-tag red">Durabilidad</span>
+    <span class="mood-tag tan">Autenticidad</span>
+    <span class="mood-tag cream">Americano</span>
+    <span class="mood-tag red">Industrial</span>
+    <span class="mood-tag tan">Clásico</span>
+    <span class="mood-tag cream">Atemporal</span>
+    <span class="mood-tag red">Robusto</span>
+    <span class="mood-tag tan">Trabajador</span>
+    <span class="mood-tag cream">Casual</span>
+    <span class="mood-tag red">Rebelde</span>
+    <span class="mood-tag tan">Artesanal</span>
+    <span class="mood-tag cream">Honesto</span>
+  </div>
+
+  <!-- MOOD VISUAL GRID -->
+  <div class="mood-imgs">
+    <div class="mood-img tall">
+      <div class="mood-img-inner mi1" style="font-size:90px;">🌃</div>
+      <div class="mood-img-label">Noche Urbana</div>
+    </div>
+    <div class="mood-img">
+      <div class="mood-img-inner mi2">🔥</div>
+      <div class="mood-img-label">Calor & Brasa</div>
+    </div>
+    <div class="mood-img">
+      <div class="mood-img-inner mi3">🤠</div>
+      <div class="mood-img-label">Cultura Vaquera</div>
+    </div>
+    <div class="mood-img">
+      <div class="mood-img-inner mi4">🏗️</div>
+      <div class="mood-img-label">Est. Industrial</div>
+    </div>
+    <div class="mood-img">
+      <div class="mood-img-inner mi5">🧵</div>
+      <div class="mood-img-label">Costura & Oficio</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ LOGO VARIANTS ═══════════════ -->
+<section class="section reveal">
+  <div class="section-label">03 — Marca</div>
+  <div class="section-title">Variantes de Logo</div>
+  <div class="stitch-line"></div>
+
+  <div class="truck-visual">
+    <div class="truck-ascii">🚚</div>
+    <div style="font-family:'Black Han Sans';font-size:36px;color:var(--stitch);letter-spacing:4px;">DENIM &amp; GRILL</div>
+    <div style="font-family:'Barlow Condensed';font-size:13px;letter-spacing:8px;color:rgba(245,237,214,0.5);text-transform:uppercase;margin-top:6px;">American Street Food · Est. 2025</div>
+  </div>
+
+  <div class="logo-variants">
+    <div class="logo-v lv-dark">
+      <div class="lv-name">DENIM<br>&amp; GRILL</div>
+      <div class="lv-sub">American Street Food</div>
+    </div>
+    <div class="logo-v lv-red">
+      <div class="lv-name">DENIM<br>&amp; GRILL</div>
+      <div class="lv-sub">Est. 2025</div>
+    </div>
+    <div class="logo-v lv-cream">
+      <div class="lv-name">DENIM<br>&amp; GRILL</div>
+      <div class="lv-sub">Never Out of Style</div>
+    </div>
+    <div class="logo-v lv-denim">
+      <div class="lv-name">D&amp;G</div>
+      <div class="lv-sub">Denim &amp; Grill · Street Food</div>
+    </div>
+  </div>
+
+  <div class="brand-row" style="margin-top:40px;">
+    <div class="brand-block">
+      <h3>Personalidad de Marca</h3>
+      <p>Robusto sin ser pretencioso. Auténtico sin ser anticuado. Denim & Grill es para quien trabaja duro y disfruta más duro. No seguimos tendencias, las sobrevivimos.</p>
+    </div>
+    <div class="brand-block">
+      <h3>Propuesta de Valor</h3>
+      <p>Comida honesta, ingredientes seleccionados y técnicas de asado americano. Como el denim que mejora con el tiempo, nuestras recetas llevan décadas de prueba y error.</p>
+    </div>
+    <div class="brand-block">
+      <h3>Audiencia Objetivo</h3>
+      <p>20–40 años. Urbanos activos. Amantes de la cultura americana, el rock, el country moderno y la comida de calidad sin pretensiones de fine dining.</p>
+    </div>
+    <div class="brand-block">
+      <h3>Presencia & Ubicación</h3>
+      <p>Mercados nocturnos, zonas universitarias, eventos de música en vivo y ferias. El truck se mueve donde está la gente, como una moto clásica: libre y sin límites.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ MENÚ ═══════════════ -->
+<div class="menu-wrap">
+  <div class="menu-inner">
+    <div class="section-label">04 — Carta</div>
+    <div class="section-title">Menú</div>
+    <div class="stitch-line"></div>
+
+    <div class="menu-categories">
+      <button class="menu-tab active" onclick="showMenu('burgers', this)">🍔 Burgers</button>
+      <button class="menu-tab" onclick="showMenu('sides', this)">🍟 Sides</button>
+      <button class="menu-tab" onclick="showMenu('drinks', this)">🥤 Drinks</button>
+      <button class="menu-tab" onclick="showMenu('desserts', this)">🥧 Desserts</button>
+    </div>
+
+    <!-- BURGERS -->
+    <div id="menu-burgers" class="menu-grid menu-section-visible">
+
+      <div class="menu-item">
+        <div class="menu-emoji">🔴</div>
+        <div class="menu-info">
+          <div class="menu-name">The 501 Classic <span class="menu-badge badge-best">Best Seller</span></div>
+          <div class="menu-desc">Doble carne Angus, queso cheddar ahumado, pepinillos artesanales, cebolla caramelizada y salsa de la casa. Pan brioche tostado.</div>
+          <div class="menu-price">$149</div>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-emoji">🌶️</div>
+        <div class="menu-info">
+          <div class="menu-name">Rivet Picante <span class="menu-badge badge-new">Nuevo</span></div>
+          <div class="menu-desc">Carne res con chipotle, jalapeño fresco, queso pepper jack, guacamole casero y aioli de limón.</div>
+          <div class="menu-price">$159</div>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-emoji">🍗</div>
+        <div class="menu-info">
+          <div class="menu-name">The Trucker's Chicken</div>
+          <div class="menu-desc">Muslo de pollo crocante, coleslaw de col morada, encurtidos de zanahoria y salsa honey mustard.</div>
+          <div class="menu-price">$139</div>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-emoji">🌿</div>
+        <div class="menu-info">
+          <div class="menu-name">The Outsider <span class="menu-badge badge-veg">Vegano</span></div>
+          <div class="menu-desc">Burger de frijol negro, aguacate, jitomate deshidratado, lechuga baby y mayo de cilantro. Pan integral.</div>
+          <div class="menu-price">$129</div>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-emoji">🥩</div>
+        <div class="menu-info">
+          <div class="menu-name">The San Francisco <span class="menu-badge badge-best">Chef's Pick</span></div>
+          <div class="menu-desc">Brisket ahumado 12 horas, queso gruyère, cebolla morada encurtida, rúcula y mostaza dijon artesanal.</div>
+          <div class="menu-price">$179</div>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-emoji">🍞</div>
+        <div class="menu-info">
+          <div class="menu-name">Slider Pack (x3)</div>
+          <div class="menu-desc">Tres miniburgers: 501 Classic, Rivet Picante y The Outsider. Perfecto para compartir o probar todo.</div>
+          <div class="menu-price">$169</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SIDES -->
+    <div id="menu-sides" class="menu-grid menu-section-hidden">
+
+      <div class="menu-item">
+        <div class="menu-emoji">🍟</div>
+        <div class="menu-info">
+          <div class="menu-name">Papas Denim Cut <span class="menu-badge badge-best">Firma</span></div>
+          <div class="menu-desc">Papas cortadas en tiras gruesas (estilo jean), condimentadas con sal de mar, pimentón y ajo tostado. Con dip de queso azul.</div>
+          <div class="menu-price">$55</div>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-emoji">🌽</div>
+        <div class="menu-info">
+          <div class="menu-name">Elote Grillado</div>
+          <div class="menu-desc">Elote entero a la brasa con mantequilla ahumada, queso cotija, chile piquín y limón. Un clásico reinventado.</div>
+          <div class="menu-price">$45</div>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-emoji">🥜</div>
+        <div class="menu-info">
+          <div class="menu-name">Cacahuates Rivet</div>
+          <div class="menu-desc">Cacahuates tostados con sal de mar gruesa, paprika ahumada y un toque de limón. Snack de la casa.</div>
+          <div class="menu-price">$29</div>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-emoji">🥗</div>
+        <div class="menu-info">
+          <div class="menu-name">Coleslaw de la Ruta <span class="menu-badge badge-veg">Vegano</span></div>
+          <div class="menu-desc">Ensalada de col, zanahoria y manzana verde con aderezo de vinagre de sidra y semillas de mostaza.</div>
+          <div class="menu-price">$49</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- DRINKS -->
+    <div id="menu-drinks" class="menu-grid menu-section-hidden">
+
+      <div class="menu-item">
+        <div class="menu-emoji">🍺</div>
+        <div class="menu-info">
+          <div class="menu-name">Cerveza Artesanal</div>
+          <div class="menu-desc">Rotación semanal de cervezas artesanales locales. IPA, Stout y Amber Ale. Servida helada en vaso de vidrio.</div>
+          <div class="menu-price">$65</div>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-emoji">🫙</div>
+        <div class="menu-info">
+          <div class="menu-name">Limonada Copper <span class="menu-badge badge-best">Firma</span></div>
+          <div class="menu-desc">Limonada natural con jengibre fresco, menta y sal de mar. Servida en frasco mason jar con hielo artesanal.</div>
+          <div class="menu-price">$55</div>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-emoji">🥤</div>
+        <div class="menu-info">
+          <div class="menu-name">Coca-Cola Vidrio</div>
+          <div class="menu-desc">El clásico atemporal, igual que Levi's. Servida fría en botella de vidrio. Porque algunas cosas no mejoran.</div>
+          <div class="menu-price">$35</div>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-emoji">☕</div>
+        <div class="menu-info">
+          <div class="menu-name">Cold Brew del Camino <span class="menu-badge badge-new">Nuevo</span></div>
+          <div class="menu-desc">Café de extracción en frío 24h, servido con leche de avena y un toque de extracto de vainilla bourbon.</div>
+          <div class="menu-price">$59</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- DESSERTS -->
+    <div id="menu-desserts" class="menu-grid menu-section-hidden">
+
+      <div class="menu-item">
+        <div class="menu-emoji">🥧</div>
+        <div class="menu-info">
+          <div class="menu-name">Pay de Manzana <span class="menu-badge badge-best">Clásico</span></div>
+          <div class="menu-desc">Pay de manzana horneado en tienda, servido tibio con una bola de helado de vainilla de Madagascar.</div>
+          <div class="menu-price">$69</div>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-emoji">🍪</div>
+        <div class="menu-info">
+          <div class="menu-name">Cookie Denim</div>
+          <div class="menu-desc">Cookie de mantequilla café, chocolate 70% y sal de mar. Receta de la abuela, ejecutada con precisión.</div>
+          <div class="menu-price">$45</div>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-emoji">🍨</div>
+        <div class="menu-info">
+          <div class="menu-name">Float de Root Beer <span class="menu-badge badge-new">Nuevo</span></div>
+          <div class="menu-desc">Root beer artesanal con doble bola de helado de vainilla. Una experiencia americana pura y sin filtros.</div>
+          <div class="menu-price">$79</div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-logo">DENIM &amp; GRILL 🤠</div>
+  <div class="footer-tagline">American Street Food · Never Out of Style · Est. 2025</div>
+  <div class="rivets" style="justify-content:center;margin-top:20px;">
+    <div class="rivet"></div><div class="rivet"></div><div class="rivet"></div>
+  </div>
+</footer>
+
+</div>
+
+<script>
+  // MENU TABS
+  function showMenu(section, btn) {
+    document.querySelectorAll('[id^="menu-"]').forEach(el => {
+      el.className = el.className.replace('menu-section-visible', 'menu-section-hidden');
+    });
+    document.getElementById('menu-' + section).className = 
+      document.getElementById('menu-' + section).className.replace('menu-section-hidden', 'menu-section-visible');
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // SCROLL REVEAL
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => obs.observe(r));
+</script>
+</body>
+</html>
